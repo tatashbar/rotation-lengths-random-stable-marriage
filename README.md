@@ -6,7 +6,7 @@ A Half-Normal Limit Law
 
 Tohid Atashbar. Version 1.1, 28 December 2026. Not yet peer reviewed.
 
-DOI: https://doi.org/10.5281/zenodo.25728921 (all versions); https://doi.org/10.5281/zenodo.25728922 (Version 1.0)
+DOI: https://doi.org/10.5281/zenodo.25728921 (all versions); https://doi.org/10.5281/zenodo.25729610 (Version 1.1); https://doi.org/10.5281/zenodo.25728922 (Version 1.0)
 
 In plain words: take equally many men and women, each with a random ranking of the other side. A matching is stable if no two people prefer each other to their partners. There are usually many stable matchings, and one gets from one to the next by a rotation: a group of couples in which every man passes to the partner of the next man. How many couples does a typical rotation replace? We show that for n couples the number is of the order of the square root of n, and that its distribution, on that scale, is the right half of a bell curve (the half-normal law). The mean is about √(n/π) couples: about 18 for a thousand couples in the limit formula. This law was predicted by the simulations of Oméro, Dzierzawa, Marsili and Zhang (1997, Section V). The curve drawn in Figure 3 of that paper is the limit density proved here.
 
@@ -89,6 +89,6 @@ Text, figure, data and saved outputs: CC BY 4.0. Programs: MIT. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *Rotation Lengths in Random Stable Marriage: A Half-Normal Limit Law.* Version 1.1, 28 December 2026. https://doi.org/10.5281/zenodo.25728921. https://github.com/tatashbar/rotation-lengths-random-stable-marriage. See `CITATION.cff`.
+Atashbar, T. (2026). *Rotation Lengths in Random Stable Marriage: A Half-Normal Limit Law.* Version 1.1, 28 December 2026. https://doi.org/10.5281/zenodo.25729610. https://github.com/tatashbar/rotation-lengths-random-stable-marriage. See `CITATION.cff`.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
