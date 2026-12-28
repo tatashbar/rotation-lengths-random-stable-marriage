@@ -24,7 +24,7 @@
 \title{Rotation Lengths in Random Stable Marriage\\[0.6ex] \large A Half-Normal Limit Law}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.0, 28 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/rotation-lengths-random-stable-marriage}.}}
+\date{Version 1.1, 28 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/rotation-lengths-random-stable-marriage}.}}
 
 \begin{document}
 \lefthyphenmin=2 \righthyphenmin=3
@@ -85,7 +85,7 @@ Thus a market drawn first and then a distinct rotation drawn uniformly in that m
 \section{A search that reveals only the needed comparisons}
 We describe one direction. First run men-proposing deferred acceptance \citep{gs}, letting a rejected proposer continue until accepted. Only previously untried receivers are proposed to. When everyone is matched, continue down the same preference lists. The matching changes only upon completing a rotation. Think of a proposal as successful if the receiver prefers the proposer to her current partner. The identity of the first such receiver below a man's partner specifies his successor edge.
 
-\subsection{State and update}
+\subsection{State and update}\label{sec:state}
 Keep a stack $w_1,\ldots,w_h$ of distinct women whose current partners are $m_1,\ldots,m_h$. Begin with a single uniformly chosen woman, independent of future preferences. For $j>1$ the proposal of $m_{j-1}$ to $w_j$ is pending. It is better for her than $m_j$. The active man is $m_h$. He continues down his list to the next success.
 
 \begin{enumerate}
@@ -97,6 +97,7 @@ Keep a stack $w_1,\ldots,w_h$ of distinct women whose current partners are $m_1,
 Move $m_h$ to $w_j$ and $m_a$ to $w_{a+1}$ for $j\le a<h$. Drop all positions above $j$.
 \item If $j>1$ and $w_j$ prefers the pending $m_{j-1}$ to her new husband, retain $w_j$ on the stack, with $m_h$ still active. Otherwise drop $w_j$ as well. If the stack empties choose a new independent uniform root.
 \end{enumerate}
+Apart from the random roots and the stopping times used below, this is the algorithm by which \citet{gusrep,gus} finds all rotations. The report of 1985 calls it pausing breakmarriage.
 
 Unsuccessful attempts cause no stack change. All previously tried women strictly below the active man's current partner have rejected him or subsequently improved past him. The same holds for every nonactive man's scanned interval except for his one pending proposal, if any. This follows initially from deferred acceptance, and is preserved by the two comparisons at a collision. In particular keeping a successful pending edge when it remains valid is essential.
 
@@ -385,7 +386,7 @@ The code also enumerates every matching for small markets, rejects each matching
 The finite algorithm uses deterministic rather than random restart choices. This is permissible because every complete chain lists exactly the same rotations. The random restart in the proof is used only to control the exploration before the cutoffs. The code provides checks on the deterministic algorithm and the distributional predictions. Its results are independent of the analytic argument.
 
 \subsection{Relation to earlier work}\label{sec:prior}
-\citet{gs} supplied the endpoint algorithm. The rotation and path results, including the uniqueness of the list of moves up to ordering, are due to the classical stable marriage literature \citep{irv,gus,book}. \citet{kmp} and \citet{pit} studied individual partner counts. \citet[Theorem 5.1]{pit} also proved that, uniformly in $r$, the probability that some rotation has length $r$ is $O\bigl((n\log n/r)e^{-r^2/n}\bigr)$. The Gaussian factor in our local formula is therefore already present in his bound. The proof bounds the expected number of pairs consisting of a stable matching and a rotation exposed at it, so a rotation may be counted many times. For $r$ of order $\sqrt n$ the bound exceeds the expected number of distinct rotations of length $r$ by a factor of order $\sqrt n$. His lower bound for the number of stable matchings \citep[Corollary 7.2]{pit} rests on a lower bound of order $\sqrt{n/\log n}$ for the number of rotations. A bound with the same factor for markets with unequal sides, again summed over the exposing matchings, is in \citet[Section 6]{unequal}.
+\citet{gs} supplied the endpoint algorithm. The rotation and path results, including the uniqueness of the list of moves up to ordering, are due to the classical stable marriage literature \citep{irv,gus,book}. The stack search of Section~\ref{sec:state} is, apart from the random roots and the stopping times, the algorithm of \citet{gusrep,gus} for finding all rotations. \citet{kmp} and \citet{pit} studied individual partner counts. \citet[Theorem 5.1]{pit} also proved that, uniformly in $r$, the probability that some rotation has length $r$ is $O\bigl((n\log n/r)e^{-r^2/n}\bigr)$. The Gaussian factor in our local formula is therefore already present in his bound. The proof bounds the expected number of pairs consisting of a stable matching and a rotation exposed at it, so a rotation may be counted many times. For $r$ of order $\sqrt n$ the bound exceeds the expected number of distinct rotations of length $r$ by a factor of order $\sqrt n$. His lower bound for the number of stable matchings \citep[Corollary 7.2]{pit} rests on a lower bound of order $\sqrt{n/\log n}$ for the number of rotations. A bound with the same factor for markets with unequal sides, again summed over the exposing matchings, is in \citet[Section 6]{unequal}.
 
 In the course of a formal proof of the Lennon--Pittel conjecture, \citet{cow} counts each distinct rotation at the unique stable matching where it is the only exposed one. The formal development contains an upper bound of order $\sqrt n\log n$ for the expected number of distinct rotations, an upper bound with the factor $e^{-r^2/(16n)}$ for the expected number of length $r$, and a lower bound of order $\sqrt n\log n$, with probability arbitrarily close to one, for the number with length of order $\sqrt n$. The order of the number of rotations was thus obtained there. These results do not identify the constants or the limit law. \citet{cowcook} use related bounds for the lower tail of the number of stable matchings.
 
@@ -401,7 +402,7 @@ Here the proof uses the conditional rate at the second-best position, the trunca
 Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
 the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
 stage, decided which results to pursue and set the standards of verification. Under that direction the statements, their proofs, the programs and the text were obtained with these systems. The theorem is proved by written arguments. The simulations compare finite samples with the limit and are not part of the proof.
-The simulation was run again for this version for all six sizes and reproduced the saved data and the summary table. The figure was regenerated with a wider axis.
+The simulation was run again for Version 1.0 for all six sizes and reproduced the saved data and the summary table. The figure was regenerated with a wider axis.
 A separate check of the whole text, part by part, led to small additions to the wording, a corrected figure and further credits to earlier work.
 The author is responsible for the content
 and for any errors. The results have not yet been peer reviewed.\par}
@@ -414,6 +415,8 @@ and for any errors. The results have not yet been peer reviewed.\par}
 
 \textbf{Programs and saved outputs:} {\sloppy The folder \prog{code} of the repository named on the first page holds the simulation program \prog{simulate.cpp}, the scripts \prog{run.sh}, \prog{analyse.py}, \prog{check.py} and \prog{check_portable.py}, the simulated data in \prog{data} and the table \prog{summary.csv}. The program \prog{check.py} repeats the simulation and compares the result with the saved data. On Windows \prog{check_portable.py} does the same. The programs need a C++17 compiler, Bash and Python~3 with NumPy and Matplotlib.\par}
 
+\textbf{Changes from version 1.0:} The search procedure of Section~\ref{sec:state} is now credited to \citet{gusrep,gus}. No other result, statement or proof has changed.
+
 {\sloppy\begin{thebibliography}{99}\small
 \setlength{\itemsep}{3pt}
 
@@ -422,6 +425,8 @@ and for any errors. The results have not yet been peer reviewed.\par}
 \bibitem[Cowgill and Cook(2026)]{cowcook} Cowgill, B. and Cook, W. (2026). A quantitative lower-tail bound for random stable matchings. {Lean} formalization, 24 November 2026. \url{https://github.com/bocowgill/stable-matchings-lower-tail}.
 
 \bibitem[Gale and Shapley(1962)]{gs} Gale, D. and Shapley, L. S. (1962). College admissions and the stability of marriage. \emph{American Mathematical Monthly} 69(1), 9--15. \href{https://doi.org/10.2307/2312726}{doi:10.2307/2312726}.
+
+\bibitem[Gusfield(1985)]{gusrep} Gusfield, D. (1985). Three fast algorithms for four problems in stable marriage. Technical Report YALEU/DCS/TR-407, Yale University, July 1985.
 
 \bibitem[Gusfield(1987)]{gus} Gusfield, D. (1987). Three fast algorithms for four problems in stable marriage. \emph{SIAM Journal on Computing} 16(1), 111--128. \href{https://doi.org/10.1137/0216010}{doi:10.1137/0216010}.
 
