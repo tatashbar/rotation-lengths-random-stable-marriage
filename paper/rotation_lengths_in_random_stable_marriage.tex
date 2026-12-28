@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,hypertexnames=false,hyperfootnotes=false,pdftitle={Rotation Lengths in Random Stable Marriage: A Half-Normal Limit Law},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+% The AI systems named in the last section: change them only here (and at the one place each in README.md and .zenodo.json).
+\newcommand{\AIsystems}{three AI systems, \mbox{Astra~6.3} (OpenAI), and \mbox{Claude Fable~5.2} and \mbox{Claude Opus~5.6} (Anthropic)}
+% Theorems, lemmas and corollaries share one counter: Theorem 1, Corollary 2, Lemmas 3 to 6.
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\title{Rotation Lengths in Random Stable Marriage\\[0.6ex] \large A Half-Normal Limit Law}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 28 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/rotation-lengths-random-stable-marriage}.}}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent A rotation is a single step between adjacent stable matchings. We study the length of a uniformly selected distinct rotation when all preference orders are independent and uniform. We obtain a local limit with density $2e^{-x^2}/\sqrt\pi$ on the scale $\sqrt n$, which is the curve drawn through the 1997 simulations of Om\'ero, Dzierzawa, Marsili and Zhang. In probability, the number of rotations is asymptotic to $\sqrt{\pi n}\log n$, and the average rotation changes $\sqrt{n/\pi}$ couples. The factor $e^{-r^2/n}$ is already in an upper bound of Pittel (1992) for the probability that some rotation has length $r$, and the order $\sqrt n\log n$ of the number of rotations is due to Cowgill (2026). We add the count at each length with its constant, the constant $\sqrt\pi$, the mean length and the limit law. We use two partial explorations, one from each optimal matching. During an exploration a receiver on the active path typically has two acceptable insertion positions in her proposal history. The resulting factor of two determines the exponent in the distribution. We control omitted and repeated rotations by counting cycles of mutually highly ranked pairs. The results are not yet peer reviewed.
+\end{abstract}
+
+\noindent\textbf{JEL:} C78, C02. \quad \textbf{Keywords:} stable marriage, stable matching, rotations, random preferences, half-normal distribution, limit law, deferred acceptance.
+
+\section{The distribution being measured}
+There are $n$ men and $n$ women. Each ranks the other side in a strict, uniformly random order, independently of the other $2n-1$ orders. A matching is stable if no unmatched pair prefer one another to their partners. Order stable matchings from the men's optimum to the women's optimum. Each cover of this order changes the partners of a cyclic sequence of $r$ men and $r$ women. We call $r$, the number of old couples replaced, the length of the rotation.
+
+A rotation may be exposed at more than one matching. We count it once. By the rotation theorem \citep{irv,gus,book}, the multiset of lengths is exactly the list along any saturated chain from one optimum to the other. This convention gives the same sample space in either direction. Sampling a cover from among \emph{all} lattice edges would instead weight the rotation by its number of exposures.
+
+Let $C_{n,r}$ count distinct rotations of length $r$ and define
+\[
+ C_n=\sum_{r=2}^n C_{n,r},\qquad
+ W_n=\sum_{r=2}^n r C_{n,r},\qquad L=\log n .
+\]
+Here and throughout, logarithms are natural. Write $\|Z\|_1=\E|Z|$. On $C_n=0$ set every empirical frequency and the empirical mean to zero.
+
+
+\begin{theorem}\label{th:local}
+The following local estimate holds in the independent uniform model.
+\begin{equation}\label{eq:local}
+ \sup_{2\le r\le n}\left\|
+ \frac{C_{n,r}}{L}-2e^{-r^2/n}
+ \right\|_1\longrightarrow0.
+\end{equation}
+Moreover, in $L^1$,
+\begin{equation}\label{eq:totals}
+ \frac{C_n}{\sqrt n L}\longrightarrow\sqrt\pi,\qquad
+ \frac{W_n}{nL}\longrightarrow1 .
+\end{equation}
+\end{theorem}
+The supremum is outside the expectation. For each fixed length, even length two, the count is asymptotic to $2\log n$ in mean absolute relative error. A length of order $\sqrt n$ has a different leading constant.
+
+The second limit in \eqref{eq:totals} is equivalent to the statement that the number of stable pairs is asymptotic to $n\log n$. \citet{pit} proved this for the expectation and conjectured it in probability. It also follows from his limit theorem for the number of partners of one participant, as explained in Section~\ref{sec:pairs}. The factor $e^{-r^2/n}$ appears in \citet[Theorem 5.1]{pit}, in an upper bound for the probability that some rotation has length $r$. The order $\sqrt n\log n$ for the number of rotations, each counted once, is due to \citet{cow}, together with an upper bound on their lengths with the factor $e^{-r^2/(16n)}$. What this text adds is the local count with its constant, the constant $\sqrt\pi$ for the number of rotations, the mean length $\sqrt{n/\pi}$ and the half-normal limit law. Section~\ref{sec:prior} describes the earlier work.
+
+\begin{corollary}\label{cor:emp}
+For $f(x)=2e^{-x^2}/\sqrt\pi$ on $x\ge0$ and $p_{n,r}=C_{n,r}/C_n$ with the preceding convention,
+\[
+ \E\sum_{r=2}^n\left|p_{n,r}-\frac{f(r/\sqrt n)}{\sqrt n}\right|\to0,
+ \qquad
+ \frac{W_n}{C_n\sqrt n}\longrightarrow\frac1{\sqrt\pi}
+ \quad\text{in probability}.
+\]
+The local estimate $\sqrt n\,p_{n,r}=f(r/\sqrt n)+o_{\P}(1)$ holds along every deterministic sequence $2\le r=r_n\le n$. The pooled probabilities $\E C_{n,r}/\E C_n$ satisfy the corresponding uniform deterministic local estimate.
+\end{corollary}
+
+Thus a market drawn first and then a distinct rotation drawn uniformly in that market gives a half-normal weak limit. Pooling all rotations over many independent markets gives the same weak limit. In particular the limiting fraction with $r\le\sqrt n$ is $\operatorname{erf}(1)=0.84270079\ldots$. A uniformly selected \emph{participation} in a rotation gives a different law. Weight each rotation by its length and the limiting density becomes $2x e^{-x^2}$, as follows by truncation and \eqref{eq:totals}.
+
+\subsection{What the 1997 paper predicted}
+\citet{om} presented an empirical scaling relation in Section V, equation (7). With $x=r/\sqrt n$, the text of that section describes the scaled data by a Gaussian $e^{-x^2}$, and the legend of Figure 3 has the same function. The line drawn in that figure is, to plotting accuracy, $2e^{-x^2}/\sqrt\pi$, the density in Corollary~\ref{cor:emp}. We prove that this is the limit law. The preprint's printed prefactor $\sqrt\pi/2$, which would give total mass $\pi/4$ on the positive half-line, and the factor $e^{-x^2/2}$ in its caption differ from that line. The paper also gives a heuristic argument for the scale $\sqrt n$. The numerical prediction does not specify all sampling choices. We make no claim for a uniform stable matching followed by a uniform exposed rotation or for a divorce experiment conditioned on success.
+
+\section{A search that reveals only the needed comparisons}
+We describe one direction. First run men-proposing deferred acceptance \citep{gs}, letting a rejected proposer continue until accepted. Only previously untried receivers are proposed to. When everyone is matched, continue down the same preference lists. The matching changes only upon completing a rotation. Think of a proposal as successful if the receiver prefers the proposer to her current partner. The identity of the first such receiver below a man's partner specifies his successor edge.
+
+\subsection{State and update}
+Keep a stack $w_1,\ldots,w_h$ of distinct women whose current partners are $m_1,\ldots,m_h$. Begin with a single uniformly chosen woman, independent of future preferences. For $j>1$ the proposal of $m_{j-1}$ to $w_j$ is pending. It is better for her than $m_j$. The active man is $m_h$. He continues down his list to the next success.
+
+\begin{enumerate}
+\item If the receiver is off the stack, append her. Her husband becomes active and the new proposal is pending.
+\item If she is $w_j$ on the stack, then $j<h$ since a husband has already proposed to his wife. Record a rotation of length
+\begin{equation}\label{eq:length}
+ r=h-j+1.
+\end{equation}
+Move $m_h$ to $w_j$ and $m_a$ to $w_{a+1}$ for $j\le a<h$. Drop all positions above $j$.
+\item If $j>1$ and $w_j$ prefers the pending $m_{j-1}$ to her new husband, retain $w_j$ on the stack, with $m_h$ still active. Otherwise drop $w_j$ as well. If the stack empties choose a new independent uniform root.
+\end{enumerate}
+
+Unsuccessful attempts cause no stack change. All previously tried women strictly below the active man's current partner have rejected him or subsequently improved past him. The same holds for every nonactive man's scanned interval except for his one pending proposal, if any. This follows initially from deferred acceptance, and is preserved by the two comparisons at a collision. In particular keeping a successful pending edge when it remains valid is essential.
+
+Each cycle so found is an exposed rotation. Indeed its edges go to the first woman below the current partner preferring that man, and eliminating such a cycle is the standard rotation operation \citep{gus}. Consequently the operations form a prefix of a saturated chain. No receiver can have two pending offers after a step, since a hit on the stack closes a cycle immediately. This argument only needs a partial search. Stop if a list is exhausted. Below we show that exhaustion before our cutoffs is extraordinarily unlikely.
+
+\subsection{The conditional law of the next success}
+Reveal only the used prefixes of the men's lists and the relative orders of the distinct proposers to each woman. Write $d_w$ for her number of proposals so far. Conditional on the history the next new proposer to $w$ inserts uniformly among $d_w+1$ positions. This holds adaptively by deferred decisions. One may supply independent uniform insertion positions in advance for each receiver and each proposal index. A fresh proposer is selected without consulting the unseen part of her ranking.
+
+Off the stack and at the root, the current husband is first among the proposers. At every other stack position the pending offer ranks first and the current husband second. In particular $d_w\ge2$ there. A rejection leaves both places unchanged. A collision promotes the pending offers along the suffix and puts the closing proposer either first or second at the struck position, precisely as in the update. Thus for each untried $w$ the success probability is
+\begin{equation}\label{eq:coin}
+ a_w=\frac{1+\one_{\{w=w_j,\ j>1\}}}{d_w+1}.
+\end{equation}
+During initial deferred acceptance it is $1/(d_w+1)$, including when $d_w=0$.
+
+\begin{lemma}\label{lem:kernel}
+At the start of an active man's scan let $U$ be the untried set and $a=\sum_{w\in U}a_w$. If $a\to\infty$ then for each $w\in U$ the probability that the next success is at $w$ is
+\[
+ \frac{a_w}{a}(1+O(a^{-1/3})).
+\]
+The probability of no success is at most $e^{-a}$.
+\end{lemma}
+\begin{proof}
+Use independent coins of probabilities $a_w$ for all $w\in U$. Their outcomes are independent of the uniform ordering of $U$. On heads at $w$, it wins with conditional probability $\E[1/(1+Z)]$, where $Z$ counts other heads. The sum differs from its mean by at most $a^{2/3}$ except at cost $2e^{-c a^{1/3}}$ by Chernoff's bound. This proves the estimate, including the error from the exceptional event. The product of failure probabilities gives the last assertion.
+\end{proof}
+
+Proposals and successes run on different clocks. A long scan contains many rejected proposals but just one success. The stack height process below is always indexed by successes. The insertion representation is related to the proposal techniques of \citet{kmp}. The second available rank on the stack is what changes the collision rate.
+
+\section{Uniform control through the two cutoffs}
+Use proposal time $s$ including the initial deferred acceptance, and $t=s/n$. Define
+\[
+ s_0=\lceil nL^6\rceil,\qquad T_\pm=\sqrt n\,L^{\pm20},
+ \qquad s_\pm=\lfloor nT_\pm\rfloor,\qquad D_\pm=\lceil T_\pm L^{10}\rceil .
+\]
+All asymptotic inequalities below concern sufficiently large $n$, so $s_0<s_-<s_+$. The cutoffs are chosen for the asymptotic argument only: $D_+<n$ already requires $n$ far beyond any simulated size. An event holds with overwhelming probability if its complement has probability $O(n^{-b})$ for every fixed $b>0$. Polynomially many such estimates with uniform constants may be combined.
+
+\begin{lemma}\label{lem:regular}
+With overwhelming probability the following hold in either one-sided search.
+\begin{enumerate}
+\item Deferred acceptance ends between $0.9nL$ and $nL^2$ proposals. The search continues through $s_+$ without exhaustion. Up to each $s_\pm$ every man has made at most $D_\pm$ proposals.
+\item At all times $d_w\le C(t+L^2)$, and for $t\ge0.9L$ one has $d_w\le CtL$. Throughout $0.9L\le t\le L^6+1$ all but a common set of at most $n^{0.41}$ receivers have $d_w\ge0.01t$.
+\item For $s_0\le s\le s_+$, uniformly in $w$,
+\[
+ d_w=t(1+O(1/L)).
+\]
+\item Throughout the stack search the height is at most $6D_+$. The number of successes up to $s_0$ is $O(n\log L)$, and up to $s_+$ it is $O(nL)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We give stopping details because choosing a man from the path makes his previous proposals relevant. Fix either $T=T_\pm$, $D=D_\pm$, and stop at $nT$ or when a man has made $D$ proposals. Before this stop the conditional probability of proposing next to any specified woman is at most $1/(n-D)$. The upper bounds on $d_w$ follow by binomial upper tails and union bounds, taking a large constant for the $L^2$ term. Here and below, if adapted indicator trials have conditional chances at most $p$, their sum through $m$ trials is dominated by $\mathrm{Bin}(m,p)$, by using independent uniforms to realize the trials. Pad stopped trials by zeros. In using these bounds as safeguards we may stop on the first failure.
+
+\subsection{Controlling repeated activations of one man}
+For a man to become active from another man's success, that success must hit either his current wife or the receiver of his pending proposal, apart from the choice of a new root. During initial deferred acceptance only the current wife is relevant. Each man also has at most one initial launch. To count these hits, condition at each scan start. Before the stop, the total coin mass is at least $c n/(T+L^2)$ by the upper bounds. For an upper bound on a hit completed before a stop, continue that one scan hypothetically to its first success. By Lemma \ref{lem:kernel} the conditional probability of landing at a specified woman is at most $C(T+L^2)/n$. This bound alone would be too large over the entire run. We first obtain sharper proposal counts using only the provisional stop.
+
+For a fixed set $J$ of receivers let $Z_s=\sum_{w\in J}d_w(s)$. If $p_i$ is the conditional chance of proposing into $J$ on attempt $i$, then on reaching time $s$ before or at the stop,
+\begin{equation}\label{eq:comp}
+ \frac{s|J|-D Z_s}{n}\le \sum_{i=1}^s p_i\le \frac{s|J|}{n-D}.
+\end{equation}
+Indeed each earlier proposal into $J$ can exclude its receiver for at most $D$ further attempts by that proposer. For any real $\theta$ the process
+\[
+ \exp\{\theta Z_s-(e^\theta-1)\textstyle\sum_{i\le s}p_i\}
+\]
+is a nonnegative supermartingale, frozen at the stop, by the one-step Bernoulli inequality. For a singleton and $t\ge L^6$, deviations of relative size $1/L$ cost at most $2e^{-ct/L^2}$ by taking $\theta=\pm c'/L$ in \eqref{eq:comp}, since $D/n=o(1/L)$. At each dyadic time $t_0=0.9L\,2^j\le L^6+1$ take $s=\lfloor nt_0\rfloor$ and $|J|=\lceil n^{0.4}\rceil$. If $Z_s\le0.02t_0|J|$, the compensator is at least $(1-o(1))t_0|J|$. Taking $\theta=-4$ gives probability at most $\exp(-0.80 L|J|)$. There are at most $\exp((0.6+o(1))L|J|)$ choices of $J$. Outside the union of these exceptional receiver sets over $O(\log L)$ times, monotonicity yields $d_w\ge0.01t$ throughout the intervals. This proves the common set bound up to the stop.
+
+The number of successes is bounded by the number of top-two insertions. Across the first $m$ insertions per receiver these are independent indicators with mean sum at most $2n(1+\log m)$. Taking $m=n$ and $m=\lceil C(L^6+L^2+1)\rceil$ proves the two count bounds by Chernoff, again at reached times.
+
+In a scan starting before $s_0$, each target has probability at most $CL^6/n$ of being the next success, by the crude upper bound on $d_w$ and Lemma \ref{lem:kernel}. For later starts this bound improves to $C/n$ by the relative estimate. Apply these bounds to a fixed man's two possible targets. Fresh uniform roots cost at most another $1/n$ each. Among at most $C n\log L$ early scans and $CnL$ later scans, with overwhelming probability each man has fewer than $L^7$ such activations. This follows by conditional Bernoulli domination, stopping at the stated count and history bounds. We next separate short early scans from late scans.
+
+To continue with the same man after a collision without a restart, his new proposal must be second rather than first. Given the scan-start history the probability of such a continuation is at most $1/2$, since those ranks are equiprobable given success at a nonroot stack target. A stop can only remove possible continuations. A root restart has already been charged. Therefore the maximum run of continuations is at most $L^2$ with overwhelming probability. Every scan before $s_0$ uses at most $CL^8$ attempts with overwhelming probability, by the lower bound on its one-step success chance over this many trials. This also holds for a scan straddling $s_0$, since $L^8=o(n)$. Up to this point each man thus uses only $O(L^{17})$ attempts.
+
+For late scans the sharper $C/n$ hit bound gives at most $L^2$ new activations per man with overwhelming probability. Include a possible continuation across the boundary in the initial run. The maximum scan length is at most $CTL^2$ up to the stop by the same geometric bound. Each man's total number of proposals is therefore
+\[
+ O(L^{17}+TL^6)<D .
+\]
+This removes the provisional stop for both cutoffs. The estimates for runs and scan lengths use union bounds over at most $n^2$ possible starts. In initial deferred acceptance a successfully displaced husband is a new active man, so consecutive self-continuations cannot arise there.
+
+\subsection{Beginning and height of the stack search}
+Deferred acceptance ends when every woman has been reached. For the upper bound a missing woman has chance at least $1/n$ of being reached at every attempt, so the union bound gives $n e^{-L^2}$ up to integer rounding. For the lower bound generate independent uniform targets and skip those already tried by the current man. Before the stop the skip probability is at most $D/n$. Thus the first $0.9nL$ attempts require fewer than $0.94nL$ draws with overwhelming probability.
+
+A Poisson number of uniform draws with mean $0.96nL$ exceeds $0.94nL$ except with exponentially small probability, and covers all women with probability $(1-n^{-0.96})^n$. This proves the lower bound, irrespective of the adaptive order of proposers.
+
+For the height bound, up to $s_0$ the coin mass is at most $n$, and the minimum positive coin probability is at least $c/L^6$. Later all untried targets have selection probability at least $c/n$. Thus, while $h\ge3D_+$, at least $D_+$ of the first $2D_+$ stack women remain untried by the active man and the next success hits that prefix with probability at least $c D_+/(nL^6)$. Such a hit leaves height at most $2D_+$. A climb to $6D_+$ from below $3D_+$ would require at least $2D_+$ consecutive transitions at heights at least $3D_+$ avoiding such a hit. Its probability over all starts is at most
+\[
+ n^2\exp\{-cD_+^2/(nL^6)\}.
+\]
+For this bound a transition that exits the time window cannot count as a completed avoiding transition. All requirements used in the conditional bounds are checked at the start of the relevant scan. This completes the proof.
+\end{proof}
+
+\subsection{An accounting convention}
+At each cutoff count successes completed by that proposal time. For conditional calculations one may instead include all scans \emph{started} before the cutoff and observe their next success, extending the last scan if necessary. This changes the count at any fixed length by at most one and a total length by at most $n$. The artificial extension needs no bounds on its ending history. If no target succeeds take a null transition. Lemma \ref{lem:kernel} gives superpolynomially small failure probability on the controlled histories.
+
+Below, sums of conditional expectations are always stopped on failure of a history bound, with deterministic upper limits on the number of scans and zero increments thereafter. A scan beginning at a random cutoff inside a run can use the untried suffix, or one may discard the single crossing scan. These conventions ensure predictable inclusion. On the complement of the overwhelming-probability event in Lemma \ref{lem:regular}, all actual counts and all bounded statistics below have polynomial bounds, so this complement is negligible in $L^1$. We use $n^2$ as a loose bound on the total number of proposals in one direction.
+
+\section{The number of successful proposals}
+For either cutoff $s_\pm$, call the scans from time $s_0$ until that cutoff the main interval. We write $M$ for their number, $H_i$ for height just before scan $i$, and $J_i$ for the position of a hit on the stack. An off-stack hit is a push. A stack hit is a collision. In the main interval, conditional on a controlled history, the next success probabilities for untried labels are
+\begin{equation}\label{eq:rates}
+ \begin{cases}
+ (2/n)(1+O(1/L)),& \text{stack positions }2,\ldots,H_i,\\
+ (1/n)(1+O(1/L)),& \text{off stack or root}.
+ \end{cases}
+\end{equation}
+Indeed $a=(n/t)(1+O(1/L))$ in Lemma \ref{lem:kernel}, by $H_i\le6D_+$, at most $D_+$ tried labels, and the relative proposal bound. During earlier stack scans the deterministic identity $\sum d_w=s$ gives $a\ge c n/t$ by Cauchy--Schwarz on at least $n-D_+$ untried labels. To control the chance of a specified target we also need information on that receiver's own proposal count.
+
+\subsection{Early scans}
+For $0.9L\le t\le L^6+1$ a scan's target probabilities are bounded by $CL^6/n$ for any label and $C/n$ for labels with current $d_w\ge0.01t$, by $a\ge cn/t$. Throughout the whole stack exploration the number of collisions is at most $\sqrt n\,L^{42}$ with overwhelming probability. In fact the conditional chance of any collision is at most $CL^6(6D_+)/n$ on the controlled histories. Apply a binomial upper tail over $CnL$ scans.
+
+For each fixed integer $r\ge2$ there is at most one target that can yield that length, namely $j=H_i-r+1$ if $H_i\ge r$. In a stretch of successive pushes these positions advance by one at each scan, visiting distinct women. Include the collision ending the stretch if there is one. Thus the number of early scans with an eligible length-$r$ target having $d_w<0.01t$ is at most
+\[
+ n^{0.41}(1+\sqrt n\,L^{42})
+\]
+on the controlled event, uniformly over $r$. This is $o(n/L^6)$. The expected contribution of early scans to the count at \emph{each} length is therefore $O(\log L)+o(1)$, uniformly. Indeed sum the predictable probabilities using the two bounds above and use the polynomial bound on the exceptional event. The common exceptional set itself need not be predictable.
+
+\subsection{Records and collisions}
+An insertion in first place is always successful. A successful insertion outside first place can occur only on a collision. By Lemma \ref{lem:regular}, the proposal counts by $s_\pm$ lie between $\lfloor T_\pm/2\rfloor$ and $\lceil2T_\pm\rceil$ for every receiver. Count first-place insertions using these deterministic lower and upper indices in the independent arrays. In either case the sum has mean
+\[
+ n(\log T_\pm+O(1))=\tfrac12 nL+O(n\log L)
+\]
+and is within $O(n)$ of that mean with overwhelming probability, by the Bernoulli concentration bound. Subtracting all early successes and allowing for collisions gives
+\begin{equation}\label{eq:clock}
+ M=\tfrac12 nL+O(n\log L)
+ \quad\text{with overwhelming probability and in mean absolute error}.
+\end{equation}
+More precisely, $\E|M-nL/2|=O(n\log L)$. Write $m_n=nL/2$.
+
+\subsection{The cost of unavailable targets}
+The active man has already tried his wife and possibly other women on the stack. A uniform bound on the number tried is too crude on the scale $\sqrt n$. We will use
+\begin{equation}\label{eq:missing}
+ \sup_{j(\cdot)}\ \E\sum_{i=1}^{M}
+ \one_{\{1\le j(H_i)<H_i,\ w_{j(H_i)}\text{ already tried by }m_{H_i}\}}
+ =o(nL)
+\end{equation}
+where $j$ ranges over deterministic integer-valued functions of the height and all stack notation is evaluated before the scan.
+
+To prove this, discard the first scan and the scans immediately after collisions, at cost $o(nL)$ by the collision bound. Before the preceding push at height $h$ the desired label at position $j(h+1)\le h$ is known. If the push lands at an off-stack woman $v$, the new active man is her current husband. The number of possible husbands who have tried the desired label is at most its current proposal count, at most $2T_+$ on main-interval histories. They correspond to at most that many choices of $v$, since current husbands are distinct. By \eqref{eq:rates} the conditional chance of a push of this kind is $O(T_+/n)=o(1)$. Summing proves \eqref{eq:missing}. The argument bounds the joint event of a push and an exclusion before applying any future restriction on the search. It does not condition on the push occurring.
+
+\section{The height law from a truncated balance}
+\begin{lemma}\label{lem:height}
+For either cutoff the finite random measures
+\[
+ \mu_n=\frac1{m_n}\sum_{i=1}^{M}\delta_{H_i/\sqrt n}
+\]
+converge weakly in probability to the distribution with survival function $e^{-x^2}$, $x\ge0$. The supremum error of the survival functions tends to zero in $L^1$.
+\end{lemma}
+\begin{proof}
+Fix $x>0$, put $b=\lfloor x\sqrt n\rfloor$ and truncate height at $b$. A push increases the truncated height by $\one_{\{H_i<b\}}$. A collision at position $j$ leaves height $j$ or $j-1$ (one at the root). The loss is therefore
+\[
+ (\min(H_i,b)-j)_+ + O(\one_{\{j\le b\}}).
+\]
+This formula also covers a collision at $j=b$. Replacing each push indicator by one costs at most the total number of collisions, $o(nL)$ in $L^1$. The same bound takes care of the unit errors. The change between the endpoints of the truncated path is at most $b$.
+
+Write $d_i=\min(H_i,b)$. The leading loss, zero on a push, has conditional mean equal to
+\[
+ \frac2n\sum_{1\le j<d_i}(d_i-j)=\frac{d_i(d_i-1)}n
+\]
+up to three errors. The relative rate error from \eqref{eq:rates} costs $O_x(1/L)$ per scan, the root exception costs at most $O(b/n)$, and unavailable targets cost at most $2b/n$ times the number of missing positions strictly below $d_i$. Sum \eqref{eq:missing} over the $b$ possible constant positions to see that this last error totals $o(nL)$ in $L^1$. All bounds are for stopped histories as previously specified.
+
+The centered losses are martingale differences. Their conditional second moments are bounded by $C b^3/n$ using \eqref{eq:rates}. Over $O(nL)$ trials this gives standard deviation $O_x(n^{3/4}\sqrt L)=o(nL)$. Telescoping and replacing $b/\sqrt n$ by $x$ now give, in $L^1$,
+\begin{equation}\label{eq:balance}
+ \mu_n([0,b/\sqrt n))-
+ \int\min(y,x)^2\,d\mu_n(y)\ \longrightarrow\ 0 .
+\end{equation}
+No stationary or independent approximation to successive heights has been used.
+
+For completeness, take a subsequence along which the mass tends to one and \eqref{eq:balance} holds almost surely for every positive rational $x$. This can be done starting from any subsequence. On such a path extract a weak limit $\mu$ on the compactified interval $[0,\infty]$. For every continuity point $x>0$ of the limit, squeeze the left side's first term using rational thresholds below and above $x$ and monotonicity. The integrals at these rational thresholds have continuous bounded integrands on the compactification. Letting them approach $x$ gives
+\[
+ \mu([0,x])=\int\min(y,x)^2\,d\mu(y).
+\]
+The right side is continuous at every finite $x$, vanishes at zero and is bounded by one for all $x$. Taking one-sided limits through continuity points excludes every finite atom, including at zero. An atom at infinity would make the integral unbounded. Thus, with $F(x)=\mu([0,x])$,
+\[
+ F(x)=\int_0^x 2z(1-F(z))\,dz,\qquad
+ F(x)=1-e^{-x^2}.
+\]
+The limit is unique. Weak convergence to this continuous distribution with total mass tending to one gives uniform convergence of the distribution functions by a finite grid and tail truncation. The subsequence argument gives convergence in probability. Uniform integrability follows from \eqref{eq:clock} and the polynomial bound off the controlled event. This proves the lemma.
+\end{proof}
+
+\subsection{Why the exponents differ}
+The survival function of the height is $e^{-x^2}$. Its density is $2x e^{-x^2}$. The rotation histogram uses the \emph{survival function}, since a height $h$ gives one possible target for each length from two to $h$. Counting length-$r$ collisions adds a rate close to $2/n$ at all heights above $r$. This explains why the height and length densities differ.
+
+\section{A local law in one direction}
+Let $C_r^\pm$ and $W^\pm$ denote the count at length $r$ and the total length up to the indicated cutoff, in just one of the searches.
+\begin{lemma}\label{lem:one}
+For either cutoff,
+\[
+ \sup_{2\le r\le n}\left\|\frac{C_r^\pm}{L}-e^{-r^2/n}\right\|_1\to0,
+ \qquad \left\|\frac{W^\pm}{nL}-\frac12\right\|_1\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For a specified $r\ge2$ a main-interval scan can contribute only at position $H_i-r+1$ and only when $H_i\ge r$. Its predictable contribution is then $2/n$ up to the following errors.
+\begin{enumerate}
+\item Summing the relative $O(1/L)$ errors costs $O(1)$ in $L^1$.
+\item For the root, $H_i=r$, the correction is bounded by $C/n$ per occurrence. Lemma \ref{lem:height} implies that the largest point mass of $\mu_n$ goes to zero in $L^1$, so the total correction is $o(L)$ uniformly.
+\item The cost for already tried labels is $o(L)$ uniformly by \eqref{eq:missing} applied to $j(h)=h-r+1$.
+\end{enumerate}
+The conditional variances of the indicator differences sum in expectation to $O(L)$ by \eqref{eq:rates}. The martingale therefore costs $O(\sqrt L)$ in $L^1$, uniformly for a specified length. Including the early-scan estimate and the endpoint convention gives
+\[
+ \sup_{2\le r\le n}\left\|\frac{C_r^\pm}L-
+ \mu_n([r/\sqrt n,\infty))\right\|_1\longrightarrow0.
+\]
+Lemma \ref{lem:height} yields the local conclusion.
+
+Over the entire stack search to a cutoff every push adds one. A collision of length $r$ subtracts $r$ or $r-1$, including the root restart. Consequently the absolute difference between total length and number of successful stack proposals is at most the height change in absolute value plus the number of collisions. The height is at most $n$ deterministically. Use \eqref{eq:clock}, the early-scan count and the collision bound for the second conclusion.
+\end{proof}
+
+\section{Joining the two directions}
+Run the search also from the women's optimum, interchanging the two sides, on the \emph{same} preference profile. We use no independence between these runs. Every rotation in a reversed chain corresponds to the inverse change of a forward rotation. Indeed reverse a maximal chain, use the cover theorem in both directions and then use that all maximal chains have the same rotation set. In particular each rotation has two specified lists of old and new pairs independent of the chain.
+
+The key is to bound the error of joining the searches using short preference prefixes. For $d=\lceil\sqrt n/L^5\rceil$ let $G_d$ consist of pairs ranking one another among their first $d$. Let $Z_d$ be the sum of the numbers of edges of all simple cycles in this undirected bipartite graph.
+
+For each specified cycle on $r$ men and $r$ women both designated neighbors at every vertex must belong to its prefix. By independence across vertices and an ordered cycle count,
+\begin{equation}\label{eq:cyc}
+ \E Z_d\le\sum_{r=2}^n 2r\,n^{2r}
+ \left(\frac{d(d-1)}{n(n-1)}\right)^{2r}
+ \le\sum_{r=2}^n 2r(d^2/n)^{2r}=o(1).
+\end{equation}
+There is no independence assumption on edges at the same vertex.
+
+At the early cutoff $s_-$ every proposer has tried at most $D_-\le d$ receivers, with overwhelming probability. Thus if a rotation has been found in both directions, both the old and new pairs lie in $G_d$. They form a simple cycle. The total length of all these duplicate rotations is bounded by $Z_d$. To see the counting bound, an alternating cycle has only two assignments of its edges into old and new perfect matchings, and the men's strict preferences determine the orientation. Its pairs then determine the rotation.
+
+At the late cutoff $s_+$, with overwhelming probability every receiver in each direction has a current partner among the first $d$. Indeed each receiver has seen at least $T_+/2$ proposers and holds one of the best two. Conditional on the one-sided transcript, the occupied absolute ranks of a receiver's seen proposers are a uniform subset of their size. This is because the transcript fixes only relative ranks at that receiver. Equivalently, condition on the men's lists and the realized receiver insertion comparisons. All completions respecting those comparisons give the same transcript. For $m$ seen proposers the chance of at most one top-$d$ rank is bounded by
+\[
+ (m+1)(1-d/n)^{m-1},
+\]
+by omitting a possible exceptional position. This is superpolynomially small for $m\ge T_+/2$. Take a union bound in each direction separately.
+
+Any rotation missed by both late searches occurs later in an extension of each prefix to a maximal chain. Each receiver improves along that extension. Both sets of pairs in the missed rotation are therefore again contained in $G_d$. Its length contributes to the same cycle bound. This step compares two partial searches without assuming that their stopping matchings are comparable.
+
+Let $A_r^\pm$ be the sum of the two one-sided counts at length $r$. With nonnegative errors $E_r^\pm$ we have
+\[
+ A_r^- - E_r^-\le C_{n,r}\le A_r^+ + E_r^+,\qquad
+ \E\sum_{r=2}^n r(E_r^-+E_r^+)=o(1).
+\]
+Use the actual duplicates and omissions for the errors. On the exceptional events the total length is bounded by $n^2$ per chain, since men move strictly down their lists.
+
+\begin{proof}[Proof of Theorem \ref{th:local} and Corollary \ref{cor:emp}]
+Apply Lemma \ref{lem:one} to the two sides of the sandwich. The positive and negative deviations are bounded separately, giving \eqref{eq:local}. Multiply the sandwich by $r$ and sum, using the total-length conclusion of that lemma, to obtain $W_n/(nL)\to1$ in $L^1$.
+
+On $r\le K\sqrt n$ the sum of the expected absolute errors of the local formula, divided by $\sqrt n L$, goes to zero at each fixed $K$. Above it, use the bound
+\[
+ \frac1{\sqrt n L}\sum_{r>K\sqrt n} C_{n,r}\le\frac{W_n}{K n L}.
+\]
+Riemann sums and then $K\to\infty$ give
+\[
+ \E\sum_{r=2}^n
+ \left|\frac{C_{n,r}}{\sqrt n L}-\frac{2}{\sqrt n}e^{-r^2/n}\right|\to0.
+\]
+The comparison masses sum to $\sqrt\pi+o(1)$. This proves the remaining part of \eqref{eq:totals}. The empirical statement follows by normalization, since the cost in the sum of absolute differences of replacing $C_{n,r}/(\sqrt{\pi n}L)$ by $p_{n,r}$ is at most $|1-C_n/(\sqrt{\pi n}L)|$. The local empirical statement follows by division in probability, and the pooled statement by division of expectations. Finally the ratio of the two totals gives the mean length. For length weighting the truncated measures converge by multiplication on each compact interval. Their masses converge to the integral of $2x e^{-x^2}$, which equals one, so no mass escapes.
+\end{proof}
+
+\subsection{Stable pairs}\label{sec:pairs}
+A deterministic consequence of the rotation representation is that the number of distinct stable pairs is $n+W_n$. Follow the men from the first matching to the last. Each step adds one new pair per participating man. No pair can recur after it disappears, and all stable partners are visited, by the rotation theorem. Thus the average number of stable partners per person is asymptotic to $\log n$ in $L^1$. This limit also has a short proof from the classical results. Let $t_n$ be the number of stable husbands of a given woman. \citet[Theorem 2.1]{pit} proved that $(t_n-\log n)/\sqrt{\log n}$ is asymptotically standard normal, and his Corollary 2.2 uses $\E t_n\le\sum_{k=1}^n1/k$. Hence $t_n/\log n\to1$ in probability, while $\limsup\E t_n/\log n\le1$. Since $t_n\ge0$, the convergence holds in $L^1$, and averaging over the women gives $(n+W_n)/(n\log n)\to1$ in $L^1$. This is the convergence conjectured after his Corollary 2.2. Our proof is a different route to it. \citet{kmp} had shown earlier that $t_n$ lies between $(\frac12-\varepsilon)\log n$ and $(1+\varepsilon)\log n$ with probability tending to one. We use no simultaneous lower bound on individual partner counts.
+
+\subsection{Scope}
+The local result controls expected absolute error for any preselected length sequence. It does not establish simultaneous relative accuracy in sparsely populated tail bins. It also does not establish the limiting distribution of the longest rotation. \citet[Theorem 5.1]{pit} proved that, for each $a>0$, no rotation is longer than $\sqrt{(1+a)n\log n}$ with probability tending to one. All statements concern balanced markets, complete strict lists and independent uniform orders.
+
+\section{Finite-market checks}\label{sec:checks}
+\begin{figure}[ht]\centering
+\includegraphics[width=.99\linewidth]{rotation_law.pdf}
+
+\caption{The points in A are pooled frequencies for $n=100$, $500$ and $4000$ in blocks of consecutive integer lengths, divided by block width on the scaled axis. B shows the pooled mean of $r/\sqrt n$ for the six sizes from $n=100$ to $n=4000$. The lines giving the limits have no fitted parameters.}\label{fig:law}
+\end{figure}
+
+We simulated complete markets using independent uniform permutations. After deferred acceptance the program follows the stack until a path ends. A receiver whose chain ends without a successor is marked finished, as are her predecessors. To justify this rule, a man with no successor cannot move in a later rotation because receivers only improve. A preceding man whose first available target can never move cannot move either. Induction along the path gives the rule. Start again at an unfinished receiver. Once all receivers are finished there is no possible further rotation.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Markets & Mean count & Mean $r/\sqrt n$ & $\widehat F(1)$ & SE of $\widehat F(1)$\\
+\midrule
+100&1500&22.20&0.63884&0.85069&0.00185\\
+200&900&42.20&0.61778&0.84475&0.00178\\
+500&400&90.62&0.59895&0.83557&0.00168\\
+1000&220&157.85&0.58901&0.83497&0.00189\\
+2000&100&266.21&0.58380&0.83427&0.00187\\
+4000&45&429.84&0.57668&0.84108&0.00259\\
+\bottomrule
+\end{tabular}
+\end{center}
+For market $i$ let $A_i$ count lengths at most $\sqrt n$ and let $B_i$ count all rotations. The estimate $\widehat F(1)=\bar A/\bar B$ uses a standard error equal to the sample standard deviation of $A_i-\widehat F(1)B_i$ divided by $\bar B$ and by the square root of the number of markets. A market is the sampling unit. The limiting value is $\operatorname{erf}(1)=0.8427$. At these sizes the lattice matters: normalizing the weights $e^{-r^2/n}$ over the integers $2\le r\le n$ gives $0.8327$, $0.8321$, $0.8344$ and $0.8401$ at $n=500$, $1000$, $2000$ and $4000$.
+
+Figure~\ref{fig:law} compares the length distribution and the mean length with their limits. The length distribution approaches the predicted shape much faster in these data than the leading count formula approaches its asymptote. At $n=4000$ the sample average of $W_n/(n\log n)$ is only $0.473$. The asymptotics should not be used as a precise market-size forecast at these dimensions.
+
+\subsection{Checks against direct enumeration}
+The code also enumerates every matching for small markets, rejects each matching with a blocking pair, constructs the dominance relation on the surviving matchings and follows a maximal chain by covers. The resulting multiset of lengths agrees with the stack search on all $6^6=46{,}656$ order-three preference profiles and on 730 further random profiles of sizes four through eight. Interchanging the sides also reproduces the lengths and opposite endpoints in these tests and on additional larger samples.
+
+The finite algorithm uses deterministic rather than random restart choices. This is permissible because every complete chain lists exactly the same rotations. The random restart in the proof is used only to control the exploration before the cutoffs. The code provides checks on the deterministic algorithm and the distributional predictions. Its results are independent of the analytic argument.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+\citet{gs} supplied the endpoint algorithm. The rotation and path results, including the uniqueness of the list of moves up to ordering, are due to the classical stable marriage literature \citep{irv,gus,book}. \citet{kmp} and \citet{pit} studied individual partner counts. \citet[Theorem 5.1]{pit} also proved that, uniformly in $r$, the probability that some rotation has length $r$ is $O\bigl((n\log n/r)e^{-r^2/n}\bigr)$. The Gaussian factor in our local formula is therefore already present in his bound. The proof bounds the expected number of pairs consisting of a stable matching and a rotation exposed at it, so a rotation may be counted many times. For $r$ of order $\sqrt n$ the bound exceeds the expected number of distinct rotations of length $r$ by a factor of order $\sqrt n$. His lower bound for the number of stable matchings \citep[Corollary 7.2]{pit} rests on a lower bound of order $\sqrt{n/\log n}$ for the number of rotations. A bound with the same factor for markets with unequal sides, again summed over the exposing matchings, is in \citet[Section 6]{unequal}.
+
+In the course of a formal proof of the Lennon--Pittel conjecture, \citet{cow} counts each distinct rotation at the unique stable matching where it is the only exposed one. The formal development contains an upper bound of order $\sqrt n\log n$ for the expected number of distinct rotations, an upper bound with the factor $e^{-r^2/(16n)}$ for the expected number of length $r$, and a lower bound of order $\sqrt n\log n$, with probability arbitrarily close to one, for the number with length of order $\sqrt n$. The order of the number of rotations was thus obtained there. These results do not identify the constants or the limit law. \citet{cowcook} use related bounds for the lower tail of the number of stable matchings.
+
+\citet{nnv} continue deferred acceptance until a first rotation is found and prove that the expected number of rotations exposed at the men-optimal matching is $\frac12\log n+O(\log\log n)$.
+
+ \citet{om} identified the scaling question with simulations and an argument about proposal distances.
+
+Here the proof uses the conditional rate at the second-best position, the truncated height balance and the two searches joined by a cycle bound. The prediction of the limit density belongs to the 1997 work. The analysis specifies the sampling rule, proves the limit and gives the local count formula with its constants. What this text adds to the earlier work is the local count with its constant, the constant $\sqrt\pi$ for the number of rotations, the mean length $\sqrt{n/\pi}$ and the half-normal limit law. The sampling rule matters whenever several rotations are exposed at the same matching.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of \AIsystems, along with his own AI modeling tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
+the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
+stage, decided which results to pursue and set the standards of verification. Under that direction the statements, their proofs, the programs and the text were obtained with these systems. The theorem is proved by written arguments. The simulations compare finite samples with the limit and are not part of the proof.
+The simulation was run again for this version for all six sizes and reproduced the saved data and the summary table. The figure was regenerated with a wider axis.
+A separate check of the whole text, part by part, led to small additions to the wording, a corrected figure and further credits to earlier work.
+The author is responsible for the content
+and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the results:} Theorem~\ref{th:local}, Corollary~\ref{cor:emp} and Lemmas~\ref{lem:kernel}, \ref{lem:regular}, \ref{lem:height} and~\ref{lem:one} are proved in this text by written arguments. The proofs use standard probability inequalities and the published rotation theorem \citep{irv,gus,book}. The second limit in \eqref{eq:totals} also follows from Theorem 2.1 of \citet{pit}, as Section~\ref{sec:pairs} shows. The numbers in Section~\ref{sec:checks} come from simulations and, for small markets, from direct enumeration.
+
+\textbf{What remains open:} The text does not settle whether the counts are accurate in relative terms in all sparsely populated tail bins at once, or what the limiting distribution of the longest rotation is.
+
+\textbf{Limits:} All statements concern balanced markets, complete strict lists and independent uniform orders. They are limits for large markets; at the simulated sizes the leading formula for the number of rotations is still far from its limit (Section~\ref{sec:checks}).
+
+\textbf{Programs and saved outputs:} {\sloppy The folder \prog{code} of the repository named on the first page holds the simulation program \prog{simulate.cpp}, the scripts \prog{run.sh}, \prog{analyse.py}, \prog{check.py} and \prog{check_portable.py}, the simulated data in \prog{data} and the table \prog{summary.csv}. The program \prog{check.py} repeats the simulation and compares the result with the saved data. On Windows \prog{check_portable.py} does the same. The programs need a C++17 compiler, Bash and Python~3 with NumPy and Matplotlib.\par}
+
+{\sloppy\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt}
+
+\bibitem[Cowgill(2026)]{cow} Cowgill, B. (2026). The {Lennon--Pittel} conjecture on random stable matchings. {Lean} formalization, 6 November 2026. \url{https://github.com/bocowgill/lennon-pittel}.
+
+\bibitem[Cowgill and Cook(2026)]{cowcook} Cowgill, B. and Cook, W. (2026). A quantitative lower-tail bound for random stable matchings. {Lean} formalization, 24 November 2026. \url{https://github.com/bocowgill/stable-matchings-lower-tail}.
+
+\bibitem[Gale and Shapley(1962)]{gs} Gale, D. and Shapley, L. S. (1962). College admissions and the stability of marriage. \emph{American Mathematical Monthly} 69(1), 9--15. \href{https://doi.org/10.2307/2312726}{doi:10.2307/2312726}.
+
+\bibitem[Gusfield(1987)]{gus} Gusfield, D. (1987). Three fast algorithms for four problems in stable marriage. \emph{SIAM Journal on Computing} 16(1), 111--128. \href{https://doi.org/10.1137/0216010}{doi:10.1137/0216010}.
+
+\bibitem[Gusfield and Irving(1989)]{book} Gusfield, D. and Irving, R. W. (1989). \emph{The Stable Marriage Problem: Structure and Algorithms}. MIT Press, Cambridge, MA.
+
+\bibitem[Irving and Leather(1986)]{irv} Irving, R. W. and Leather, P. (1986). The complexity of counting stable marriages. \emph{SIAM Journal on Computing} 15(3), 655--667. \href{https://doi.org/10.1137/0215048}{doi:10.1137/0215048}.
+
+\bibitem[Knuth, Motwani and Pittel(1990)]{kmp} Knuth, D. E., Motwani, R. and Pittel, B. (1990). Stable husbands. \emph{Random Structures \& Algorithms} 1(1), 1--14. \href{https://doi.org/10.1002/rsa.3240010102}{doi:10.1002/rsa.3240010102}. \href{https://arxiv.org/abs/math/9201303}{arXiv:math/9201303}.
+
+\bibitem[Ndiaye, Norin and Vetta(2021)]{nnv} Ndiaye, N., Norin, S. and Vetta, A. (2021). Descending the stable matching lattice: How many strategic agents are required to turn pessimality to optimality? In \emph{Algorithmic Game Theory}, Lecture Notes in Computer Science, Springer, 281--295. \href{https://doi.org/10.1007/978-3-030-85947-3_19}{doi:10.1007/978-3-030-85947-3\_19}. The version read is \href{https://arxiv.org/abs/2007.15748v2}{arXiv:2007.15748v2}.
+
+\bibitem[Om\'ero et~al.(1997)]{om} Om\'ero, M.-J., Dzierzawa, M., Marsili, M. and Zhang, Y.-C. (1997). Scaling behavior in the stable marriage problem. \emph{Journal de Physique I} 7(12), 1723--1732. \href{https://doi.org/10.1051/jp1:1997166}{doi:10.1051/jp1:1997166}. The equation, plot and caption discussed here are in \href{https://arxiv.org/abs/cond-mat/9708181v1}{arXiv:cond-mat/9708181v1}.
+
+\bibitem[Pittel(1992)]{pit} Pittel, B. (1992). On likely solutions of a stable marriage problem. \emph{Annals of Applied Probability} 2(2), 358--401. \href{https://doi.org/10.1214/aoap/1177005708}{doi:10.1214/aoap/1177005708}.
+
+\bibitem[Pittel(2019)]{unequal} Pittel, B. (2019). On likely solutions of the stable matching problem with unequal numbers of men and women. \emph{Mathematics of Operations Research} 44(1), 122--146. \href{https://doi.org/10.1287/moor.2017.0917}{doi:10.1287/moor.2017.0917}. The section number is that of \href{https://arxiv.org/abs/1701.08900v2}{arXiv:1701.08900v2}.
+\end{thebibliography}}
+\end{document}

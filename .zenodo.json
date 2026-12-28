@@ -1,0 +1,103 @@
+{
+ "title": "Rotation Lengths in Random Stable Marriage: A Half-Normal Limit Law",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "publication_date": "2026-12-28",
+ "version": "1.0",
+ "language": "eng",
+ "creators": [
+  {
+   "name": "Atashbar, Tohid",
+   "orcid": "0009-0006-9907-2777"
+  }
+ ],
+ "description": "<p>A rotation is a single step between adjacent stable matchings. We study the length of a uniformly selected distinct rotation when all preference orders are independent and uniform. We obtain a local limit with density 2 exp(−x²)/√π on the scale √n, which is the curve drawn through the 1997 simulations of Oméro, Dzierzawa, Marsili and Zhang. In probability, the number of rotations is asymptotic to √(πn) log n, and the average rotation changes √(n/π) couples. The factor exp(−r²/n) is already in an upper bound of Pittel (1992) for the probability that some rotation has length r, and the order √n log n of the number of rotations is due to Cowgill (2026). We add the count at each length with its constant, the constant √π, the mean length and the limit law. We use two partial explorations, one from each optimal matching. During an exploration a receiver on the active path typically has two acceptable insertion positions in her proposal history. The resulting factor of two determines the exponent in the distribution. We control omitted and repeated rotations by counting cycles of mutually highly ranked pairs. The results are not yet peer reviewed.</p><p>The modeling work in this paper was carried out by the author with the use of three AI systems, Astra 6.3 (OpenAI), and Claude Fable 5.2 and Claude Opus 5.6 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the statements, their proofs, the programs and the text were obtained with these systems. The theorem is proved by written arguments. The simulations compare finite samples with the limit and are not part of the proof. The simulation was run again for this version for all six sizes and reproduced the saved data and the summary table. The figure was regenerated with a wider axis. A separate check of the whole text, part by part, led to small additions to the wording, a corrected figure and further credits to earlier work. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The programs, the simulated data and the saved outputs are in the repository https://github.com/tatashbar/rotation-lengths-random-stable-marriage.</p><p>The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: text, figure, data and saved outputs CC BY 4.0; programs MIT.</p>",
+ "access_right": "open",
+ "license": "cc-by-4.0",
+ "keywords": [
+  "stable marriage",
+  "stable matching",
+  "rotations",
+  "random preferences",
+  "half-normal distribution",
+  "limit law",
+  "deferred acceptance"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/tatashbar/rotation-lengths-random-stable-marriage",
+   "relation": "isSupplementedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.2307/2312726",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0215048",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0216010",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/rsa.3240010102",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1051/jp1:1997166",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aoap/1177005708",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1287/moor.2017.0917",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-3-030-85947-3_19",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:math/9201303",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:cond-mat/9708181",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:1701.08900",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2007.15748",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "https://github.com/bocowgill/lennon-pittel",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/bocowgill/stable-matchings-lower-tail",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ]
+}

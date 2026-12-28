@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.gz binary
+# keep the programs, their data and their saved outputs byte for byte
+code/** -text
